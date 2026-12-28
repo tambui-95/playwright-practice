@@ -34,3 +34,30 @@ test('TC05: Dropdown - Select multiple options', async ({ page }) => {
   await fruits.selectOption(['apple', 'banana']);
   await expect(fruits).toHaveValues(['banana', 'apple']);
 });
+test('TC06: Hyperlink - Status codes navigation', async ({ page }) => {
+  await page.goto('https://the-internet.herokuapp.com/status_codes');
+
+  await page.getByRole('link', { name: '200' }).click();
+  await expect(page.getByText('200 status code')).toBeVisible();
+  await page.getByRole('link', { name: 'here' }).click();
+
+  await page.getByRole('link', { name: '301' }).click();
+  await expect(page.getByText('301 status code')).toBeVisible();
+  await page.getByRole('link', { name: 'here' }).click();
+
+  await page.getByRole('link', { name: '404' }).click();
+  await expect(page.getByText('404 status code')).toBeVisible();
+  await page.getByRole('link', { name: 'here' }).click();
+
+  await page.getByRole('link', { name: '500' }).click();
+  await expect(page.getByText('500 status code')).toBeVisible();
+  await page.getByRole('link', { name: 'here' }).click();
+
+  await expect(page).toHaveURL('https://the-internet.herokuapp.com/status_codes');
+});
+test('TC07: Upload a file', async ({ page }) => {
+  await page.goto('https://the-internet.herokuapp.com/upload');
+  await page.locator('[id="file-upload"]').setInputFiles('download/bb.txt');
+  await page.getByRole('button', { name: 'Upload' }).click();
+  await expect(page.locator('[id="uploaded-files"]')).toContainText('bb.txt');
+});
